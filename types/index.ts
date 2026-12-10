@@ -56,6 +56,8 @@ export interface Job {
 
   // Project management
   pm_site_dimensions_captured: boolean
+  contract_sent: boolean
+  contract_signed: boolean
   signed_off_install_date: string | null
   worktop_template_date: string | null
   worktop_install_date: string | null

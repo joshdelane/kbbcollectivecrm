@@ -89,6 +89,8 @@ export default function JobDetailPanel({ job, profiles, enquirySources, onSource
     fitting_days: job.fitting_days ?? undefined,
     site_dimensions_captured: job.site_dimensions_captured,
     pm_site_dimensions_captured: job.pm_site_dimensions_captured,
+    contract_sent: job.contract_sent ?? false,
+    contract_signed: job.contract_signed ?? false,
     signed_off_install_date: job.signed_off_install_date ?? '',
     worktop_template_date: job.worktop_template_date ?? '',
     worktop_install_date: job.worktop_install_date ?? '',
@@ -443,6 +445,9 @@ export default function JobDetailPanel({ job, profiles, enquirySources, onSource
                 </Field>
               </div>
               <CheckboxField label="Site dimensions captured" checked={(form.site_dimensions_captured as boolean) ?? false} onChange={(v) => set('site_dimensions_captured', v)} />
+              <CheckboxField label="Contract sent" checked={(form.contract_sent as boolean) ?? false} onChange={(v) => { set('contract_sent', v); if (!v) set('contract_signed', false) }} />
+              {/* A signed contract has been sent, so ticking signed ticks sent too */}
+              <CheckboxField label="Contract signed" checked={(form.contract_signed as boolean) ?? false} onChange={(v) => { set('contract_signed', v); if (v) set('contract_sent', true) }} />
             </>
           )}
 

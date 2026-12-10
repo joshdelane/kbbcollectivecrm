@@ -563,7 +563,7 @@ const EXPORT_COLUMNS = [
   'Stage', 'Source', 'Rough Budget', 'Quote Total', 'Order Valuation',
   'Deposit Amount', 'Deposit Received', 'Enquiry Date', 'Qualified Date',
   'Sold Date', 'Order Placed Date', 'Proposed Install Date', 'Delivery Date',
-  'Signed Off Install Date', 'Client Sign-off Date', 'Dead Date', 'Lost Reason', 'Excluded From Metrics', 'Notes', 'Quote Summary',
+  'Signed Off Install Date', 'Client Sign-off Date', 'Dead Date', 'Lost Reason', 'Excluded From Metrics', 'Contract Sent', 'Contract Signed', 'Notes', 'Quote Summary',
 ]
 
 // Exports jobs to CSV. Pass `board` to export an entire board/stage as-is
@@ -649,6 +649,8 @@ export async function exportJobsCsv(opts: { query?: string; board?: BoardKey }):
       csvDate(job.dead_at),
       job.lost_reason ?? '',
       job.exclude_from_metrics ? 'Yes' : '',
+      job.contract_sent ? 'Yes' : '',
+      job.contract_signed ? 'Yes' : '',
       job.notes ?? '',
       quoteSummaryByJob.get(job.id) ?? '',
     ]

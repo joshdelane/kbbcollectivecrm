@@ -81,6 +81,12 @@ function ProbabilityCell({ source, closeRates }: { source: string | null; closeR
   )
 }
 
+function ContractCell({ sent, signed }: { sent: boolean; signed: boolean }) {
+  if (signed) return <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ backgroundColor: '#05402022', color: '#10B981' }}>Signed</span>
+  if (sent) return <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ backgroundColor: '#F59E0B22', color: '#F59E0B' }}>Sent</span>
+  return <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#1D211F', color: '#6B7280' }}>No</span>
+}
+
 function CheckCell({ checked }: { checked: boolean }) {
   return checked ? (
     <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ backgroundColor: '#05402022', color: '#10B981' }}>
@@ -359,6 +365,7 @@ export default function BoardListView({ board, initialJobs, profiles, enquirySou
                 {board === 'order_processing' && <TH sortKey="order_delivery_date" sort={sort} onSort={handleSort}>Delivery Date</TH>}
                 {board === 'order_processing' && <TH>Fit Days</TH>}
                 {board === 'order_processing' && <TH>Site Dims</TH>}
+                {board === 'order_processing' && <TH>Contract</TH>}
                 {board === 'order_processing' && <TH>Designer</TH>}
                 {board === 'order_processing' && <TH>Project Manager</TH>}
                 {board === 'project_management' && <TH sortKey="order_valuation" sort={sort} onSort={handleSort}>Valuation</TH>}
@@ -405,6 +412,7 @@ export default function BoardListView({ board, initialJobs, profiles, enquirySou
                   {board === 'order_processing' && <TD>{fmtDate(job.order_delivery_date)}</TD>}
                   {board === 'order_processing' && <TD>{job.fitting_days ? <span className="text-white font-medium">{job.fitting_days}d</span> : <span style={{ color: '#4A5250' }}>—</span>}</TD>}
                   {board === 'order_processing' && <TD><CheckCell checked={job.site_dimensions_captured} /></TD>}
+                  {board === 'order_processing' && <TD><ContractCell sent={job.contract_sent} signed={job.contract_signed} /></TD>}
                   {board === 'order_processing' && <TD><ProfileCell profileId={job.designer_assigned} profiles={profiles} /></TD>}
                   {board === 'order_processing' && <TD><ProfileCell profileId={job.project_manager_assigned} profiles={profiles} /></TD>}
 
